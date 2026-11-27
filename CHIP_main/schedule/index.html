@@ -1,128 +1,587 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHIP | My Schedule</title>
-<link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="style.css">
-<script src="../shared.js" defer></script>
-<!-- <script src="script.js" defer></script> -->
-</head>
-<body><div class="app-shell"><header class="app-header"><a class="brand" href="../index.html">CHIP</a><a href="../index.html">Back to home</a></header><main class="page-content"><h1>My Schedule</h1>
-    <style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-Day Appointment Scheduler</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f4f6f8;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem 1rem;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
-      margin: 0;
     }
-    .scheduler-card {
-      background: #ffffff;
-      padding: 24px;
+
+    .scheduler-container {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      max-width: 400px;
+      padding: 1.5rem;
+      max-width: 900px;
       width: 100%;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     }
-    h2 {
-      margin-top: 0;
-      font-size: 1.4rem;
-      color: #1a1a1a;
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
     }
-    .form-group {
-      margin-bottom: 20px;
+
+    .date-picker-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #333;
-    }
-    input[type="date"] {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 1rem;
-      box-sizing: border-box;
-    }
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .slot-btn {
-      padding: 10px;
-      border: 1px solid #0066cc;
-      background: #ffffff;
-      color: #0066cc;
+
+    input[type="date"], button {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 0.95rem;
+      background: var(--card);
+      color: var(--text);
       cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--bg);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .day-column {
+      min-width: 100px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.5rem;
+      background: #f2e0e3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .day-header {
+      text-align: center;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .day-name {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .day-date {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .day-date::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      margin: 0.125rem auto 0;
+      background: #8c2030;
+    }
+
+    .block-time-controls {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .block-time-controls input {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      padding: 0.35rem 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    .block-time-controls label {
+      font-size: 0.75rem;
+    }
+
+    .block-time-btn {
+      padding: 0.35rem;
+      color: #8c2030;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .custom-slot-list {
+      display: grid;
+      align-content: start;
+      gap: 0.5rem;
+      max-height: 16rem;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .custom-slot-entry {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .custom-slot-edge {
+      padding: 0 0.25rem;
+      color: #8c2030;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .custom-slot-block {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .custom-slot-status {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .custom-slot-block.time-slot {
+      padding: 0.35rem;
+      font-size: 0.75rem;
+    }
+
+    .time-slot {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+      color: #8c2030;
+      font-size: 0.85rem;
+      font-weight: 500;
       transition: all 0.15s ease;
     }
-    .slot-btn:hover:not(:disabled) {
-      background: #e6f0fa;
+
+    .time-slot:hover {
+      background: white;
+      border-color: var(--primary);
+      color: #8c2030;
     }
-    .slot-btn.selected {
-      background: #0066cc;
-      color: #ffffff;
-      font-weight: 600;
+
+    .time-slot.selected {
+      background: #8c2030;
+      color: white;
+      border-color: #8c2030;
     }
-    .slot-btn:disabled {
-      border-color: #ddd;
-      background: #f9f9f9;
-      color: #aaa;
-      cursor: not-allowed;
-      text-decoration: line-through;
+
+    .time-slot.confirmed,
+    .time-slot.confirmed:hover {
+      background: #d1d5db;
+      border-color: #9ca3af;
+      color: var(--muted);
+      cursor: pointer;
     }
+
+    .appointment-description {
+      display: block;
+      margin-top: 0.25rem;
+      color: #8c2030;
+      font-size: 0.75rem;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+
+    .selection-banner {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #f2e0e3;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .selection-details {
+      display: grid;
+      flex: 1 1 250px;
+      gap: 0.5rem;
+    }
+
+    #appointmentDescription {
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      resize: vertical;
+    }
+
     .confirm-btn {
-      width: 100%;
-      padding: 12px;
-      background: #10b981;
+      background: #8c2030;
       color: white;
       border: none;
-      border-radius: 6px;
-      font-size: 1rem;
       font-weight: 600;
-      cursor: pointer;
-      margin-top: 10px;
     }
-    .confirm-btn:disabled {
-      background: #a7f3d0;
-      cursor: not-allowed;
+
+    .confirm-btn:hover {
+      background: #741b28;
     }
-    .status-message {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 6px;
-      background: #ecfdf5;
-      color: #065f46;
-      font-size: 0.95rem;
-      display: none;
+
+    .cancel-btn {
+      color: #8c2030;
+      border-color: #8c2030;
+      font-weight: 600;
     }
   </style>
+</head>
+<body>
 
-  <div class="scheduler-card">
-    <h2>Book an Appointment</h2>
-    
-    <div class="form-group">
-      <label for="date-picker">1. Select a Date</label>
-      <input type="date" id="date-picker">
+  <div class="scheduler-container">
+    <!-- Top Controls -->
+    <div class="controls">
+      <div class="date-picker-group">
+        <label for="startDate"><strong>Start Date:</strong></label>
+        <input type="date" id="startDate" />
+      </div>
+      <div class="nav-buttons">
+        <button id="prevWeek">&larr; Prev 7 Days</button>
+        <button id="todayBtn">Today</button>
+        <button id="nextWeek">Next 7 Days &rarr;</button>
+      </div>
     </div>
 
-    <div class="form-group">
-      <label>2. Select a Time</label>
-      <div id="slots-container" class="slots-grid"></div>
-    </div>
+    <!-- 7-Day Columns -->
+    <div class="calendar-grid" id="calendarGrid"></div>
 
-    <button id="confirm-btn" class="confirm-btn" disabled>Confirm Appointment</button>
-    <div id="status-message" class="status-message"></div>
+    <!-- Selected Appointment Summary -->
+    <div class="selection-banner" id="selectionBanner" style="display: none;">
+      <div class="selection-details">
+        <span id="selectionText"></span>
+        <label for="appointmentDescription">Appointment description</label>
+        <textarea id="appointmentDescription" rows="2" placeholder="What is this appointment for?"></textarea>
+      </div>
+      <button class="confirm-btn" id="confirmBtn">Confirm Booking</button>
+      <button class="cancel-btn" id="cancelTaskBtn" type="button" hidden>Cancel Task</button>
+    </div>
   </div>
 
+
   <script src="schedule.js"></script>
+  <!-- <script>
+    const startDateInput = document.getElementById('startDate');
+    const calendarGrid = document.getElementById('calendarGrid');
+    const selectionBanner = document.getElementById('selectionBanner');
+    const selectionText = document.getElementById('selectionText');
+    const appointmentDescription = document.getElementById('appointmentDescription');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const cancelTaskBtn = document.getElementById('cancelTaskBtn');
+
+    let currentStartDate = new Date();
+    let selectedAppointment = null;
+    const confirmedAppointments = new Map();
+    const customTimeSlots = new Map();
+
+    // Format Date object as YYYY-MM-DD in local time for <input type="date">
+    function formatDateForInput(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // Parse YYYY-MM-DD safely in local timezone (avoids UTC off-by-one bugs)
+    function parseInputDate(dateString) {
+      const [year, month, day] = dateString.split('-').map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function formatTimeForDisplay(timeValue) {
+      const [hour, minute] = timeValue.split(':').map(Number);
+      const period = hour < 12 ? 'AM' : 'PM';
+      const displayHour = hour % 12 || 12;
+      return `${String(displayHour).padStart(2, '0')}:${String(minute).padStart(2, '0')} ${period}`;
+    }
+
+    function timeToMinutes(time) {
+      const [clock, period] = time.split(' ');
+      let [hour, minute] = clock.split(':').map(Number);
+      if (hour === 12) {
+        hour = 0;
+      }
+      if (period === 'PM') {
+        hour += 12;
+      }
+      return hour * 60 + minute;
+    }
+
+    function renderCalendar(startDate) {
+      calendarGrid.innerHTML = '';
+      startDateInput.value = formatDateForInput(startDate);
+
+      for (let i = 0; i < 7; i++) {
+        const dayDate = new Date(startDate);
+        dayDate.setDate(startDate.getDate() + i);
+
+        const dateISO = formatDateForInput(dayDate);
+        const dayName = dayDate.toLocaleDateString('en-US', { weekday: 'short' });
+        const monthDay = dayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+        // Create Day Column
+        const col = document.createElement('div');
+        col.className = 'day-column';
+
+        col.innerHTML = `
+          <div class="day-header">
+            <div class="day-name">${dayName}</div>
+            <div class="day-date">${monthDay}</div>
+          </div>
+        `;
+
+        const blockTimeControls = document.createElement('div');
+        blockTimeControls.className = 'block-time-controls';
+
+        const startTimeInput = document.createElement('input');
+        startTimeInput.id = `start-time-${dateISO}`;
+        startTimeInput.type = 'time';
+        startTimeInput.required = true;
+
+        const startTimeLabel = document.createElement('label');
+        startTimeLabel.htmlFor = startTimeInput.id;
+        startTimeLabel.textContent = 'Start time';
+
+        const endTimeInput = document.createElement('input');
+        endTimeInput.id = `end-time-${dateISO}`;
+        endTimeInput.type = 'time';
+        endTimeInput.required = true;
+
+        const endTimeLabel = document.createElement('label');
+        endTimeLabel.htmlFor = endTimeInput.id;
+        endTimeLabel.textContent = 'End time';
+
+        const blockTimeButton = document.createElement('button');
+        blockTimeButton.className = 'block-time-btn';
+        blockTimeButton.type = 'button';
+        blockTimeButton.textContent = 'Block Time';
+        blockTimeButton.addEventListener('click', () => {
+          if (!startTimeInput.value) {
+            startTimeInput.reportValidity();
+            return;
+          }
+          if (!endTimeInput.value) {
+            endTimeInput.reportValidity();
+            return;
+          }
+
+          const startTime = formatTimeForDisplay(startTimeInput.value);
+          const endTime = formatTimeForDisplay(endTimeInput.value);
+          const startMinutes = timeToMinutes(startTime);
+          const endMinutes = timeToMinutes(endTime);
+          if (endMinutes <= startMinutes) {
+            alert('End time must be after start time.');
+            endTimeInput.focus();
+            return;
+          }
+
+          const daySlots = customTimeSlots.get(dateISO) || new Map();
+          const overlapsExistingSlot = [...daySlots.values()].some(slot =>
+            startMinutes < slot.endMinutes && endMinutes > slot.startMinutes
+          );
+          if (overlapsExistingSlot) {
+            alert('This time overlaps an existing blocked slot.');
+            return;
+          }
+
+          const slotId = `${startTimeInput.value}-${endTimeInput.value}`;
+          const appointmentKey = `${dateISO}|${slotId}`;
+          daySlots.set(slotId, { id: slotId, startTime, endTime, startMinutes, endMinutes });
+          customTimeSlots.set(dateISO, daySlots);
+          confirmedAppointments.set(appointmentKey, '');
+          renderCalendar(currentStartDate);
+        });
+
+        blockTimeControls.append(
+          startTimeLabel,
+          startTimeInput,
+          endTimeLabel,
+          endTimeInput,
+          blockTimeButton
+        );
+        col.appendChild(blockTimeControls);
+
+        const daySlots = [...(customTimeSlots.get(dateISO)?.values() || [])]
+          .sort((a, b) => a.startMinutes - b.startMinutes);
+        const customSlotList = document.createElement('div');
+        customSlotList.className = 'custom-slot-list';
+        daySlots.forEach(slot => {
+          const appointmentKey = `${dateISO}|${slot.id}`;
+          const isBlocked = confirmedAppointments.has(appointmentKey);
+          const slotEntry = document.createElement('div');
+          slotEntry.className = 'custom-slot-entry';
+          const startLabel = document.createElement('span');
+          startLabel.className = 'custom-slot-edge';
+          startLabel.textContent = slot.startTime;
+          slotEntry.appendChild(startLabel);
+
+          const btn = document.createElement('button');
+          btn.className = `time-slot custom-slot-block${isBlocked ? ' confirmed' : ''}`;
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `${isBlocked ? 'Blocked off' : 'Free time'} from ${slot.startTime} to ${slot.endTime}`);
+          const status = document.createElement('span');
+          status.className = 'custom-slot-status';
+          status.textContent = isBlocked ? 'Blocked off' : 'Free time';
+          btn.appendChild(status);
+
+          const description = confirmedAppointments.get(appointmentKey);
+          if (description) {
+            const descriptionLabel = document.createElement('span');
+            descriptionLabel.className = 'appointment-description';
+            descriptionLabel.textContent = description;
+            btn.appendChild(descriptionLabel);
+          }
+
+          if (
+            selectedAppointment &&
+            selectedAppointment.dateISO === dateISO &&
+            selectedAppointment.slotId === slot.id
+          ) {
+            btn.classList.add('selected');
+          }
+
+          btn.addEventListener('click', () => selectSlot(btn, dayDate, dateISO, slot));
+          slotEntry.appendChild(btn);
+
+          const endLabel = document.createElement('span');
+          endLabel.className = 'custom-slot-edge';
+          endLabel.textContent = slot.endTime;
+          slotEntry.appendChild(endLabel);
+          customSlotList.appendChild(slotEntry);
+        });
+        col.appendChild(customSlotList);
+
+        calendarGrid.appendChild(col);
+      }
+    }
+
+    function selectSlot(buttonElement, dateObj, dateISO, slot) {
+      // Remove active class from all buttons
+      document.querySelectorAll('.time-slot').forEach(b => b.classList.remove('selected'));
+      buttonElement.classList.add('selected');
+
+      const readableDate = dateObj.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      const appointmentKey = `${dateISO}|${slot.id}`;
+      const isEditing = confirmedAppointments.has(appointmentKey);
+      selectedAppointment = {
+        dateISO,
+        readableDate,
+        slotId: slot.id,
+        startTime: slot.startTime,
+        endTime: slot.endTime,
+        isEditing
+      };
+      selectionText.innerHTML = `${isEditing ? 'Editing' : 'Selected'}: <strong>${readableDate}</strong> from <strong>${slot.startTime}</strong> to <strong>${slot.endTime}</strong>`;
+      appointmentDescription.value = isEditing ? confirmedAppointments.get(appointmentKey) : '';
+      confirmBtn.textContent = isEditing ? 'Save Changes' : 'Confirm Booking';
+      cancelTaskBtn.hidden = !isEditing;
+      selectionBanner.style.display = 'flex';
+    }
+
+    // Event Listeners
+    startDateInput.addEventListener('change', (e) => {
+      if (e.target.value) {
+        currentStartDate = parseInputDate(e.target.value);
+        renderCalendar(currentStartDate);
+      }
+    });
+
+    document.getElementById('prevWeek').addEventListener('click', () => {
+      currentStartDate.setDate(currentStartDate.getDate() - 7);
+      renderCalendar(currentStartDate);
+    });
+
+    document.getElementById('nextWeek').addEventListener('click', () => {
+      currentStartDate.setDate(currentStartDate.getDate() + 7);
+      renderCalendar(currentStartDate);
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      currentStartDate = new Date();
+      renderCalendar(currentStartDate);
+    });
+
+    cancelTaskBtn.addEventListener('click', () => {
+      if (!selectedAppointment?.isEditing) {
+        return;
+      }
+
+      const { dateISO, slotId } = selectedAppointment;
+      const appointmentKey = `${dateISO}|${slotId}`;
+      confirmedAppointments.delete(appointmentKey);
+      const daySlots = customTimeSlots.get(dateISO);
+      daySlots?.delete(slotId);
+      if (daySlots?.size === 0) {
+        customTimeSlots.delete(dateISO);
+      }
+
+      selectedAppointment = null;
+      confirmBtn.textContent = 'Confirm Booking';
+      cancelTaskBtn.hidden = true;
+      selectionBanner.style.display = 'none';
+      renderCalendar(currentStartDate);
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      if (selectedAppointment) {
+        const description = appointmentDescription.value.trim();
+        const appointmentKey = `${selectedAppointment.dateISO}|${selectedAppointment.slotId}`;
+        confirmedAppointments.set(appointmentKey, description);
+        alert(`${selectedAppointment.isEditing ? 'Appointment updated' : 'Appointment booked'} for ${selectedAppointment.readableDate} from ${selectedAppointment.startTime} to ${selectedAppointment.endTime}!`);
+        selectedAppointment = null;
+        confirmBtn.textContent = 'Confirm Booking';
+        cancelTaskBtn.hidden = true;
+        selectionBanner.style.display = 'none';
+        renderCalendar(currentStartDate);
+      }
+    });
+
+    // Initial render
+    renderCalendar(currentStartDate);
+  </script> -->
 </body>
 </html>
