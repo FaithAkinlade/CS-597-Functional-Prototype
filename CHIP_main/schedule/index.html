@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>7-Day Appointment Scheduler</title>
+  <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="../shared.js" defer></script>
+    <script src="script.js" defer></script>
   <style>
     :root {
       --primary: #2563eb;
@@ -32,6 +37,18 @@
       padding: 1.5rem;
       max-width: 900px;
       width: 100%;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .schedule-page {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .schedule-page > .app-header {
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0;
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     }
 
@@ -266,8 +283,13 @@
   </style>
 </head>
 <body>
+  <main class="schedule-page">
+    <header class="app-header">
+      <a class="brand" href="../index.html">CHIP</a>
+      <a href="../index.html">Back to home</a>
+    </header>
 
-  <div class="scheduler-container">
+    <div class="scheduler-container">
     <!-- Top Controls -->
     <div class="controls">
       <div class="date-picker-group">
@@ -294,7 +316,8 @@
       <button class="confirm-btn" id="confirmBtn">Confirm Booking</button>
       <button class="cancel-btn" id="cancelTaskBtn" type="button" hidden>Cancel Task</button>
     </div>
-  </div>
+    </div>
+  </main>
 
 
   <script src="schedule.js"></script>
