@@ -3,92 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Directions · CHIP</title>
+  <title>Campus Directions | CHIP</title>
+
+  <!-- CHIP shared design system -->
   <link rel="stylesheet" href="../styles.css">
+  <!-- Directions styling -->
   <link rel="stylesheet" href="style.css">
+
+  <script src="../shared.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-<body class="dir-page">
+<body>
+  <div class="app-shell">
 
-  <header class="dir-header">
-    <button class="dir-back" id="backBtn" aria-label="Back">‹</button>
-    <div>
-      <h1 id="headerTitle">Campus Directions</h1>
-      <p id="headerSub">Walk between Stevens buildings</p>
-    </div>
-  </header>
+    <!-- HEADER (same as other CHIP pages) -->
+    <header class="app-header">
+      <a class="brand" href="../index.html">CHIP</a>
+      <a href="../index.html">Back to home</a>
+    </header>
 
-  <main class="dir-main">
+    <main class="page-content">
 
-    <!-- SCREEN 1: choose buildings -->
-    <section id="screen-start" class="screen active">
-      <div class="dir-card">
-        <div class="fromto-row">
-          <div class="fromto-dots"><span class="dot dot-start"></span><span class="fromto-line"></span><span class="dot dot-end"></span></div>
-          <div class="fromto-fields">
-            <label for="fromSelect" class="dir-label">From</label>
-            <select id="fromSelect" class="dir-input"></select>
-            <label for="toSelect" class="dir-label">To</label>
-            <select id="toSelect" class="dir-input"></select>
+      <!-- SCREEN 1: choose buildings -->
+      <section id="screen-start" class="screen active">
+        <p class="muted eyebrow">CAMPUS LIFE / DIRECTIONS</p>
+        <h1>Find your way on campus.</h1>
+        <p class="muted">Choose two buildings to see a walking route.</p>
+
+        <div class="card dir-form">
+          <div class="fromto-row">
+            <div class="fromto-dots"><span class="dot dot-start"></span><span class="fromto-line"></span><span class="dot dot-end"></span></div>
+            <div class="fromto-fields">
+              <div class="field">
+                <label for="fromSelect">From</label>
+                <select id="fromSelect"></select>
+              </div>
+              <div class="field">
+                <label for="toSelect">To</label>
+                <select id="toSelect"></select>
+              </div>
+            </div>
+            <button class="swap-btn" id="swapBtn" type="button" aria-label="Swap start and destination">⇅</button>
           </div>
-          <button class="swap-btn" id="swapBtn" aria-label="Swap start and destination">⇅</button>
+          <div class="field">
+            <label for="roomInput">Room number <span class="muted">(optional)</span></label>
+            <input id="roomInput" type="text" inputmode="numeric" placeholder="e.g. 204">
+          </div>
+          <button class="btn btn-primary btn-block" id="goBtn" type="button">Get directions</button>
+          <p class="error" id="formError" role="alert"></p>
         </div>
-        <label for="roomInput" class="dir-label">Room number <span class="muted">(optional)</span></label>
-        <input id="roomInput" class="dir-input" type="text" inputmode="numeric" placeholder="e.g. 204">
-        <button class="dir-btn block" id="goBtn">Get directions</button>
-        <p class="dir-error" id="formError" role="alert"></p>
-      </div>
 
-      <h2 class="dir-section">Saved routes</h2>
-      <div id="savedList"></div>
+        <h2 class="dir-section">Saved routes</h2>
+        <div id="savedList"></div>
 
-      <h2 class="dir-section">Recent</h2>
-      <div id="recentList"></div>
-    </section>
+        <h2 class="dir-section">Recent</h2>
+        <div id="recentList"></div>
+      </section>
 
-    <!-- SCREEN 2: route detail -->
-    <section id="screen-detail" class="screen">
-      <div class="dir-card summary" id="summary"></div>
-      <div class="dir-card map-card">
-        <svg id="map" viewBox="0 0 320 300" role="img" aria-label="Campus map with walking route"></svg>
-        <p class="map-caption">Simplified campus map · north is up</p>
-      </div>
-      <h2 class="dir-section">Step by step</h2>
-      <ol class="timeline" id="steps"></ol>
-      <div class="dir-actions">
-        <button class="dir-btn secondary" id="saveBtn">☆ Save route</button>
-        <button class="dir-btn" id="startBtn">Start walking</button>
-      </div>
-    </section>
+      <!-- SCREEN 2: route overview -->
+      <section id="screen-detail" class="screen">
+        <button class="btn btn-secondary back-btn" id="backToSearch" type="button">← Back to search</button>
 
-    <!-- SCREEN 3: walking, one step at a time -->
-    <section id="screen-trip" class="screen">
-      <div class="trip-progress"><div class="trip-bar" id="tripBar"></div></div>
-      <p class="muted center" id="tripCount"></p>
-      <div class="dir-card trip-card">
-        <div class="trip-icon" id="tripIcon"></div>
-        <p class="trip-text" id="tripText"></p>
-        <p class="muted" id="tripMeta"></p>
-      </div>
-      <div class="dir-actions">
-        <button class="dir-btn secondary" id="prevBtn">Previous</button>
-        <button class="dir-btn" id="nextBtn">Next step</button>
-      </div>
-      <button class="dir-link" id="endBtn">End walk</button>
-    </section>
+        <div class="card summary" id="summary"></div>
 
-    <!-- SCREEN 4: arrived -->
-    <section id="screen-arrived" class="screen">
-      <div class="dir-card center arrived">
-        <div class="arrived-icon">✓</div>
-        <h3 id="arrivedTitle"></h3>
-        <p class="muted" id="arrivedText"></p>
-        <a class="dir-btn block" href="../schedule/index.html">View my schedule</a>
-        <button class="dir-link" id="doneBtn">Back to directions</button>
-      </div>
-    </section>
-  </main>
+        <div class="card map-card">
+          <svg id="map" viewBox="0 0 340 330" role="img" aria-label="Campus map with your walking route"></svg>
+          <div class="map-legend">
+            <span><i class="lg lg-start"></i>Start</span>
+            <span><i class="lg lg-end"></i>Destination</span>
+            <span><i class="lg lg-route"></i>Your route</span>
+            <span><i class="lg lg-turn">1</i>Step</span>
+          </div>
+        </div>
+
+        <h2 class="dir-section">Steps</h2>
+        <ol class="timeline" id="steps"></ol>
+
+        <div class="dir-actions">
+          <button class="btn btn-secondary" id="saveBtn" type="button">☆ Save route</button>
+          <button class="btn btn-primary" id="startBtn" type="button">Start walking</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: walking (moves automatically) -->
+      <section id="screen-trip" class="screen">
+        <button class="btn btn-secondary back-btn" id="backToRoute" type="button">← Back to route</button>
+
+        <div class="card trip-now">
+          <p class="muted eyebrow" id="tripCount"></p>
+          <p class="trip-text" id="tripText"></p>
+          <div class="trip-progress"><div class="trip-bar" id="tripBar"></div></div>
+          <p class="muted small" id="tripMeta"></p>
+        </div>
+
+        <div class="card map-card">
+          <svg id="tripMap" viewBox="0 0 340 330" role="img" aria-label="Map showing your position on the route"></svg>
+        </div>
+
+        <ol class="timeline compact" id="tripSteps"></ol>
+
+        <div class="dir-actions">
+          <button class="btn btn-secondary" id="pauseBtn" type="button">Pause</button>
+          <button class="btn btn-secondary" id="endBtn" type="button">End walk</button>
+        </div>
+        <p class="muted small center">Steps update automatically as you walk.</p>
+      </section>
+
+      <!-- SCREEN 4: arrived -->
+      <section id="screen-arrived" class="screen">
+        <div class="card center arrived">
+          <div class="arrived-icon">✓</div>
+          <h2 id="arrivedTitle"></h2>
+          <p class="muted" id="arrivedText"></p>
+          <a class="btn btn-primary btn-block" href="../schedule/index.html">View my schedule</a>
+          <button class="btn btn-secondary btn-block" id="doneBtn" type="button">Back to directions</button>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <div class="dir-toast" id="toast" role="status"></div>
-  <script src="script.js"></script>
 </body>
 </html>
