@@ -35,6 +35,11 @@ window.CHIP_TRANSLATIONS = {
         nameHelp: "I'll use this to personalize your experience.",
         getStarted: "Get started →",
         onboardingPrivacy: "Your name is saved only in this browser for this prototype.",
+        updateProfile: "Update your profile",
+        editProfileIntro: "Tell me what you'd like to be called.",
+        saveChanges: "Save changes",
+        profileSaveError: "Unable to save your profile. Check browser storage settings.",
+        nameRequired: "Please enter your preferred name.",
 
         // Homepage
         welcome: 'Welcome to CHIP!',
@@ -86,6 +91,11 @@ window.CHIP_TRANSLATIONS = {
         nameHelp: "Lo usaré para personalizar tu experiencia.",
         getStarted: "Comenzar →",
         onboardingPrivacy: "En este prototipo, tu nombre solo se guarda en este navegador.",
+        updateProfile: "Actualiza tu perfil",
+        editProfileIntro: "Dime cómo quieres que te llame.",
+        saveChanges: "Guardar cambios",
+        profileSaveError: "No se pudo guardar tu perfil. Revisa la configuración de almacenamiento del navegador.",
+        nameRequired: "Introduce tu nombre preferido.",
         
         // Homepage
         welcome: '¡Bienvenido a CHIP!',
@@ -137,6 +147,11 @@ window.CHIP_TRANSLATIONS = {
         nameHelp: "Je l'utiliserai pour personnaliser votre expérience.",
         getStarted: "Commencer →",
         onboardingPrivacy: "Pour ce prototype, votre nom est enregistré uniquement dans ce navigateur.",
+        updateProfile: "Mettez à jour votre profil",
+        editProfileIntro: "Dites-moi comment vous souhaitez être appelé.",
+        saveChanges: "Enregistrer les modifications",
+        profileSaveError: "Impossible d'enregistrer votre profil. Vérifiez les paramètres de stockage du navigateur.",
+        nameRequired: "Veuillez saisir votre prénom préféré.",
         
         // Homepage
         welcome: 'Bienvenue sur CHIP !',
@@ -188,6 +203,11 @@ window.CHIP_TRANSLATIONS = {
         nameHelp: "我将使用这个名字为您提供个性化体验。",
         getStarted: "开始使用 →",
         onboardingPrivacy: "在此原型中，您的名字仅保存在当前浏览器中。",
+        updateProfile: "更新您的个人资料",
+        editProfileIntro: "请告诉我您希望如何被称呼。",
+        saveChanges: "保存更改",
+        profileSaveError: "无法保存您的个人资料。请检查浏览器的存储设置。",
+        nameRequired: "请输入您希望使用的名字。",
         
         // Homepage
         welcome: '欢迎使用 CHIP！',
@@ -239,6 +259,11 @@ window.CHIP_TRANSLATIONS = {
         nameHelp: "मैं इसका उपयोग आपके अनुभव को व्यक्तिगत बनाने के लिए करूँगा।",
         getStarted: "शुरू करें →",
         onboardingPrivacy: "इस प्रोटोटाइप में आपका नाम केवल इसी ब्राउज़र में सहेजा जाता है।",
+        updateProfile: "अपनी प्रोफ़ाइल अपडेट करें",
+        editProfileIntro: "बताइए कि मैं आपको किस नाम से बुलाऊँ।",
+        saveChanges: "बदलाव सहेजें",
+        profileSaveError: "आपकी प्रोफ़ाइल सहेजी नहीं जा सकी। ब्राउज़र की स्टोरेज सेटिंग्स जाँचें।",
+        nameRequired: "कृपया अपना पसंदीदा नाम दर्ज करें।",
         
         // Homepage
         welcome: 'CHIP में आपका स्वागत है!',
