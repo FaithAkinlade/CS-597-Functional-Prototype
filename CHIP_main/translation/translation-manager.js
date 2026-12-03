@@ -44,7 +44,7 @@
         const value = t(element.getAttribute(marker), fallback ?? '');
         // Use a text-only span for labels with icons: textContent replaces children.
         if (target) element.setAttribute(target, value);
-        else element.textContent = value;
+        else if (element.textContent !== value) element.textContent = value;
       }
     }
   }
@@ -76,6 +76,12 @@
     });
     // Apply the saved language on every page load.
     setLanguage(language);
+    // Translate marked elements inserted by feature scripts.
+    new MutationObserver(records => {
+      for (const record of records) for (const node of record.addedNodes) {
+        if (node.nodeType === 1) applyTranslations(node);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
   }
   // Wait for the DOM if needed; otherwise initialize immediately.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

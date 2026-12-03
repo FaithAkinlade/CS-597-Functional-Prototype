@@ -3,13 +3,14 @@
   const profile = CHIP.getProfile();
   if (!profile) { location.replace("onboarding/index.html"); return; }
   const $ = id => document.getElementById(id);
-  $("greeting").textContent = `Hi, ${profile.name}!`;
+  function refreshGreeting() { $("greeting").textContent = CHIPTranslation.t("ui108").replace("{name}", () => profile.name); }
+  refreshGreeting();
   $("home").hidden = false;
   const routes = {
-    study: ["study-spaces/index.html", "Explore study spaces"],
-    schedule: ["schedule/index.html", "Open my schedule"],
-    directions: ["directions/index.html", "Open directions"],
-    free: ["free-time/index.html", "Find free time"]
+    study: ["study-spaces/index.html", "ui110"],
+    schedule: ["schedule/index.html", "ui111"],
+    directions: ["directions/index.html", "ui112"],
+    free: ["free-time/index.html", "ui113"]
   };
   function items(key) {
     const data = CHIP.read(key, []);
@@ -17,8 +18,8 @@
   }
   function scheduleText() {
     const events = items(CHIP.keys.schedule);
-    if (!events.length) return "No scheduled events yet. Add events in My Schedule.";
-    return events.slice(0,5).map(e => `${e.title || e.name || "Event"}${e.day ? " · " + e.day : ""}${e.date ? " · " + e.date : ""}${e.start ? " · " + e.start : ""}`).join("\n");
+    if (!events.length) return CHIPTranslation.t("ui109");
+    return events.slice(0,5).map(e => `${e.title || e.name || CHIPTranslation.t("ui114")}${e.day ? " · " + e.day : ""}${e.date ? " · " + e.date : ""}${e.start ? " · " + e.start : ""}`).join("\n");
   }
   $("schedule-summary").textContent = scheduleText();
   $("schedule-summary").style.whiteSpace = "pre-line";
@@ -48,7 +49,8 @@
       bubble.textContent = m.text;
       if (m.role === "assistant" && Object.hasOwn(routes,m.route)) {
         const a = document.createElement("a");
-        [a.href,a.textContent] = routes[m.route];
+        a.href = routes[m.route][0];
+        a.textContent = CHIPTranslation.t(routes[m.route][1]);
         bubble.append(a);
       }
       log.append(bubble);
@@ -64,5 +66,6 @@
     persist(); render(); $("question").value = ""; $("question").focus();
   });
   $("clear-chat").addEventListener("click", () => {history=[];persist();render();$("question").focus();});
+  document.addEventListener("chip:languagechange", () => { refreshGreeting(); $("schedule-summary").textContent = scheduleText(); render(); });
   render();
 })();

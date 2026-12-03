@@ -174,7 +174,7 @@ function renderSlots() {
 
   if (currentView === "day") {
     dates.push(selectedDate);
-    availabilityTitle.textContent = "Your available time";
+    availabilityTitle.textContent = CHIPTranslation.t("ui89");
     availabilitySubtitle.textContent = displayDate(selectedDate);
   } else {
     const monday = getMonday(selectedDate);
@@ -183,7 +183,7 @@ function renderSlots() {
       dates.push(addDays(monday, i));
     }
 
-    availabilityTitle.textContent = "Your week at a glance";
+    availabilityTitle.textContent = CHIPTranslation.t("ui115");
     availabilitySubtitle.textContent =
       `${displayDate(dates[0])} – ${displayDate(dates[6])}`;
   }
@@ -217,8 +217,8 @@ function renderSlots() {
 
       card.innerHTML = `
         <div class="time-card-top">
-          <h3>${currentView === "day" ? "Available slot" : "Free time"}</h3>
-          <span class="free-badge">Available</span>
+          <h3>${currentView === "day" ? CHIPTranslation.t("ui116") : CHIPTranslation.t("ui117")}</h3>
+          <span class="free-badge" data-translate="ui118">Available</span>
         </div>
 
         <p class="time-range">
@@ -231,7 +231,7 @@ function renderSlots() {
             : `${duration} minutes`} available
         </span>
 
-        <button class="btn btn-primary choose-slot" type="button">
+        <button class="btn btn-primary choose-slot" type="button" data-translate="ui119">
           Use this time
         </button>
       `;

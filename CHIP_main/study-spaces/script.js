@@ -287,34 +287,34 @@ function openSpaceDetails(spaceId) {
         </span>
 
         <section class="detail-section">
-            <h3>About this space</h3>
+            <h3 data-translate="ui125">About this space</h3>
             <p class="muted">
                 ${selectedSpace.description}
             </p>
         </section>
 
         <section class="detail-section">
-            <h3>Space information</h3>
+            <h3 data-translate="ui126">Space information</h3>
 
             <div class="detail-info-grid">
 
                 <div class="detail-info">
-                    <span>Availability</span>
+                    <span data-translate="ui127">Availability</span>
                     <strong>${selectedSpace.availability}</strong>
                 </div>
 
                 <div class="detail-info">
-                    <span>Opening hours</span>
+                    <span data-translate="ui128">Opening hours</span>
                     <strong>${selectedSpace.hours}</strong>
                 </div>
 
                 <div class="detail-info">
-                    <span>Capacity</span>
+                    <span data-translate="ui129">Capacity</span>
                     <strong>${selectedSpace.capacity}</strong>
                 </div>
 
                 <div class="detail-info">
-                    <span>Study type</span>
+                    <span data-translate="ui130">Study type</span>
                     <strong>${selectedSpace.type}</strong>
                 </div>
 
@@ -322,7 +322,7 @@ function openSpaceDetails(spaceId) {
         </section>
 
         <section class="detail-section">
-            <h3>Facilities</h3>
+            <h3 data-translate="ui131">Facilities</h3>
 
             <div class="amenity-list">
                 ${selectedSpace.amenities.map(item => `
