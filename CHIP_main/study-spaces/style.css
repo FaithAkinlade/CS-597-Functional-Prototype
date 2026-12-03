@@ -35,11 +35,9 @@
 }
 
 .page-content>section>p.muted:first-child {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--primary-color);
-    margin-bottom: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
 }
 
 /* SEARCH */
