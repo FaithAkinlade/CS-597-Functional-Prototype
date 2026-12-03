@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CHIP | Home</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
+
+    <!-- Translation scripts -->
+    <script src="translation/translations.js" defer></script>
+    <script src="translation/translation-manager.js" defer></script>
+
+    <!-- Application scripts -->
+    <script src="shared.js" defer></script>
+    <script src="home.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- Header -->
+        <header class="app-header">
+            <a class="brand" href="index.html">CHIP</a>
+
+            <!-- Language selector -->
+            <div class="language-control">
+                <label for="languageSelector">🌐</label>
+                <select id="languageSelector"
+                        aria-label="Language"
+                        data-translate-aria-label="language">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="zh-CN">中文</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+
+            <a class="profile-link"
+               href="onboarding/index.html?edit=1"
+               data-translate="editProfile">
+                Edit profile
+            </a>
+        </header>
+
+        <!-- Main content -->
+        <main class="page-content" id="home" hidden>
+
+            <!-- Welcome section -->
+            <section class="welcome">
+                <div class="mascot" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" width="88" height="88">
+                        <circle cx="50" cy="50" r="46" fill="#f2e0e3"/>
+                        <path d="M50 29V14" stroke="#8c2030"
+                              stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="50" cy="13" r="4" fill="#8c2030"/>
+                        <rect x="17" y="29" width="66" height="49"
+                              rx="18" fill="#8c2030"/>
+                        <rect x="25" y="37" width="50" height="32"
+                              rx="12" fill="white"/>
+                        <circle cx="39" cy="49" r="4" fill="#8c2030"/>
+                        <circle cx="61" cy="49" r="4" fill="#8c2030"/>
+                        <path d="M43 57Q50 64 57 57" fill="none"
+                              stroke="#8c2030" stroke-width="2.5"
+                              stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h1 id="greeting"></h1>
+
+                <p class="muted" data-translate="assistantGreeting">
+                    How can I help you today?
+                </p>
+            </section>
+
+            <!-- Chat assistant -->
+            <section class="chat-section"
+                     aria-label="Chat with CHIP"
+                     data-translate-aria-label="chatLabel">
+
+                <div id="chat-log"
+                     role="log"
+                     aria-live="polite"
+                     aria-label="Conversation"
+                     data-translate-aria-label="conversation">
+                </div>
+
+                <form id="chat-form" class="chat-form">
+                    <label class="sr-only"
+                           for="question"
+                           data-translate="askQuestion">
+                        Ask CHIP a question
+                    </label>
+
+                    <input id="question"
+                           placeholder="Ask CHIP anything..."
+                           data-translate-placeholder="chatPlaceholder"
+                           maxlength="500"
+                           required
+                           autocomplete="off">
+
+                    <button class="btn btn-primary"
+                            type="submit"
+                            aria-label="Send message"
+                            data-translate-aria-label="sendMessage">
+                        ↑
+                    </button>
+                </form>
+
+                <div class="chat-meta">
+                    <small class="muted"
+                           data-translate="prototypeNotice">
+                        Prototype assistant · simulated responses
+                    </small>
+
+                    <button id="clear-chat"
+                            type="button"
+                            data-translate="clearChat">
+                        Clear chat
+                    </button>
+                </div>
+            </section>
+
+            <!-- Quick actions -->
+            <section class="quick-actions">
+                <h2 data-translate="quickActions">Quick actions</h2>
+
+                <div class="feature-grid">
+
+                    <!-- Study spaces -->
+                    <a class="card feature-card"
+                       href="study-spaces/index.html">
+                        <span aria-hidden="true">📚</span>
+
+                        <strong data-translate="studySpaces">
+                            Study Spaces
+                        </strong>
+
+                        <small data-translate="studySpacesDescription">
+                            Find a place to focus
+                        </small>
+                    </a>
+
+                    <!-- Schedule -->
+                    <a class="card feature-card"
+                       href="schedule/index.html">
+                        <span aria-hidden="true">📅</span>
+
+                        <strong data-translate="mySchedule">
+                            My Schedule
+                        </strong>
+
+                        <small data-translate="scheduleDescription">
+                            Plan your day
+                        </small>
+                    </a>
+
+                    <!-- Directions -->
+                    <a class="card feature-card"
+                       href="directions/index.html">
+                        <span aria-hidden="true">📍</span>
+
+                        <strong data-translate="directions">
+                            Directions
+                        </strong>
+
+                        <small data-translate="directionsDescription">
+                            Find your way
+                        </small>
+                    </a>
+
+                    <!-- Free time -->
+                    <a class="card feature-card"
+                       href="free-time/index.html">
+                        <span aria-hidden="true">🕒</span>
+
+                        <strong data-translate="freeTime">
+                            Free Time
+                        </strong>
+
+                        <small data-translate="freeTimeDescription">
+                            Explore your availability
+                        </small>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Schedule overview -->
+            <section class="card overview">
+                <h2 data-translate="yourSchedule">
+                    Your schedule
+                </h2>
+
+                <p id="schedule-summary" class="muted"></p>
+
+                <a href="schedule/index.html"
+                   data-translate="viewSchedule">
+                    View schedule →
+                </a>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="home-footer muted">
+            Campus Host Intelligence Portal
+        </footer>
+
+    </div>
+</body>
+</html>
