@@ -1,18 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Page metadata -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome to CHIP</title>
+  <title data-translate="onboardingTitle">Welcome to CHIP</title>
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="onboarding.css">
+
+  <!-- Translation scripts -->
+  <script src="../translation/translations.js" defer></script>
+  <script src="../translation/translation-manager.js" defer></script>
+
+  <!-- Application scripts -->
   <script src="../shared.js" defer></script>
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <div class="app-shell">
-    <header class="app-header"><span class="brand">CHIP</span></header>
+
+    <!-- Header -->
+    <header class="app-header">
+      <span class="brand">CHIP</span>
+
+      <!-- Language selector -->
+      <div class="language-control">
+        <label for="languageSelector">🌐</label>
+        <select id="languageSelector"
+                aria-label="Language"
+                data-translate-aria-label="language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="zh-CN">中文</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Main onboarding content -->
     <main class="page-content onboarding">
+
+      <!-- CHIP mascot -->
       <div class="mascot" aria-hidden="true">
         <svg viewBox="0 0 100 100" width="100" height="100">
           <circle cx="50" cy="50" r="46" fill="#f2e0e3"/>
@@ -25,22 +58,69 @@
           <path d="M43 57Q50 64 57 57" fill="none" stroke="#8c2030" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
       </div>
+
+      <!-- Introduction -->
       <section class="intro">
-        <p class="eyebrow">YOUR CAMPUS ASSISTANT</p>
-        <h1 id="heading">Hi! I'm CHIP.</h1>
-        <p class="muted" id="intro-text">I'm here to help you find your way, plan your day, and make campus feel like home.</p>
+        <p class="eyebrow" data-translate="campusAssistant">
+          YOUR CAMPUS ASSISTANT
+        </p>
+
+        <h1 id="heading" data-translate="onboardingHeading">
+          Hi! I'm CHIP.
+        </h1>
+
+        <p class="muted" id="intro-text" data-translate="onboardingIntro">
+          I'm here to help you find your way, plan your day, and make campus feel like home.
+        </p>
       </section>
+
+      <!-- Student profile form -->
       <form id="profile-form" class="card">
+
+        <!-- Preferred name -->
         <div class="field">
-          <label for="student-name">What should I call you?</label>
-          <input id="student-name" name="name" placeholder="Enter your preferred name" autocomplete="given-name" maxlength="40" required aria-describedby="name-help error">
-          <small class="muted" id="name-help">I'll use this to personalize your experience.</small>
+          <label for="student-name" data-translate="namePrompt">
+            What should I call you?
+          </label>
+
+          <input id="student-name"
+                 name="name"
+                 placeholder="Enter your preferred name"
+                 data-translate-placeholder="namePlaceholder"
+                 autocomplete="given-name"
+                 maxlength="40"
+                 required
+                 aria-describedby="name-help error">
+
+          <small class="muted" id="name-help" data-translate="nameHelp">
+            I'll use this to personalize your experience.
+          </small>
+
           <p id="error" class="error" role="alert" hidden></p>
         </div>
-        <button id="submit-button" class="btn btn-primary btn-block" type="submit">Get started →</button>
-        <a id="cancel-link" class="cancel" href="../index.html" hidden>Cancel</a>
+
+        <!-- Form actions -->
+        <button id="submit-button"
+                class="btn btn-primary btn-block"
+                type="submit"
+                data-translate="getStarted">
+          Get started →
+        </button>
+
+        <a id="cancel-link"
+           class="cancel"
+           href="../index.html"
+           data-translate="cancel"
+           hidden>
+          Cancel
+        </a>
       </form>
-      <p class="privacy muted">Your name is saved only in this browser for this prototype.</p>
+
+      <!-- Privacy notice -->
+      <p class="privacy muted" data-translate="onboardingPrivacy">
+        Your name is saved only in this browser for this prototype.
+      </p>
+
     </main>
   </div>
 </body>
