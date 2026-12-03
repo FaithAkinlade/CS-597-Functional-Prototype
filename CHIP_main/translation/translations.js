@@ -25,6 +25,17 @@ window.CHIP_TRANSLATIONS = {
         send: 'Send',
         editProfile: 'Edit profile',
 
+        // Onboarding
+        onboardingTitle: "Welcome to CHIP",
+        campusAssistant: "YOUR CAMPUS ASSISTANT",
+        onboardingHeading: "Hi! I'm CHIP.",
+        onboardingIntro: "I'm here to help you find your way, plan your day, and make campus feel like home.",
+        namePrompt: "What should I call you?",
+        namePlaceholder: "Enter your preferred name",
+        nameHelp: "I'll use this to personalize your experience.",
+        getStarted: "Get started →",
+        onboardingPrivacy: "Your name is saved only in this browser for this prototype.",
+
         // Homepage
         welcome: 'Welcome to CHIP!',
         assistantGreeting: 'How can I help you today?',
@@ -65,6 +76,17 @@ window.CHIP_TRANSLATIONS = {
         send: 'Enviar',
         editProfile: 'Editar perfil',
 
+        // Onboarding
+        onboardingTitle: "Bienvenido a CHIP",
+        campusAssistant: "TU ASISTENTE DEL CAMPUS",
+        onboardingHeading: "¡Hola! Soy CHIP.",
+        onboardingIntro: "Estoy aquí para ayudarte a orientarte, planificar tu día y hacer que el campus se sienta como tu hogar.",
+        namePrompt: "¿Cómo quieres que te llame?",
+        namePlaceholder: "Introduce tu nombre preferido",
+        nameHelp: "Lo usaré para personalizar tu experiencia.",
+        getStarted: "Comenzar →",
+        onboardingPrivacy: "En este prototipo, tu nombre solo se guarda en este navegador.",
+        
         // Homepage
         welcome: '¡Bienvenido a CHIP!',
         assistantGreeting: '¿Cómo puedo ayudarte hoy?',
@@ -105,6 +127,17 @@ window.CHIP_TRANSLATIONS = {
         send: 'Envoyer',
         editProfile: 'Modifier le profil',
 
+        // Onboarding
+        onboardingTitle: "Bienvenue sur CHIP",
+        campusAssistant: "VOTRE ASSISTANT DE CAMPUS",
+        onboardingHeading: "Bonjour! Je suis CHIP.",
+        onboardingIntro: "Je suis là pour vous aider à vous orienter, à organiser votre journée et à vous sentir chez vous sur le campus.",
+        namePrompt: "Comment dois-je vous appeler ?",
+        namePlaceholder: "Saisissez votre prénom préféré",
+        nameHelp: "Je l'utiliserai pour personnaliser votre expérience.",
+        getStarted: "Commencer →",
+        onboardingPrivacy: "Pour ce prototype, votre nom est enregistré uniquement dans ce navigateur.",
+        
         // Homepage
         welcome: 'Bienvenue sur CHIP !',
         assistantGreeting: 'Comment puis-je vous aider aujourd’hui ?',
@@ -145,6 +178,17 @@ window.CHIP_TRANSLATIONS = {
         send: '发送',
         editProfile: '编辑个人资料',
 
+        // Onboarding
+        onboardingTitle: "欢迎使用 CHIP",
+        campusAssistant: "您的校园助手",
+        onboardingHeading: "您好！我是 CHIP。",
+        onboardingIntro: "我会帮助您熟悉校园、规划一天的安排，让您在校园里感受到家的温暖。",
+        namePrompt: "我该怎么称呼您？",
+        namePlaceholder: "请输入您希望使用的名字",
+        nameHelp: "我将使用这个名字为您提供个性化体验。",
+        getStarted: "开始使用 →",
+        onboardingPrivacy: "在此原型中，您的名字仅保存在当前浏览器中。",
+        
         // Homepage
         welcome: '欢迎使用 CHIP！',
         assistantGreeting: '今天我能为您提供什么帮助？',
@@ -185,6 +229,17 @@ window.CHIP_TRANSLATIONS = {
         send: 'भेजें',
         editProfile: 'प्रोफ़ाइल संपादित करें',
 
+        // Onboarding
+        onboardingTitle: "CHIP में आपका स्वागत है",
+        campusAssistant: "आपका कैंपस सहायक",
+        onboardingHeading: "नमस्ते! मैं CHIP हूँ।",
+        onboardingIntro: "मैं आपको रास्ता खोजने, अपने दिन की योजना बनाने और कैंपस में घर जैसा महसूस करने में मदद करने के लिए यहाँ हूँ।",
+        namePrompt: "मैं आपको किस नाम से बुलाऊँ?",
+        namePlaceholder: "अपना पसंदीदा नाम दर्ज करें",
+        nameHelp: "मैं इसका उपयोग आपके अनुभव को व्यक्तिगत बनाने के लिए करूँगा।",
+        getStarted: "शुरू करें →",
+        onboardingPrivacy: "इस प्रोटोटाइप में आपका नाम केवल इसी ब्राउज़र में सहेजा जाता है।",
+        
         // Homepage
         welcome: 'CHIP में आपका स्वागत है!',
         assistantGreeting: 'आज मैं आपकी कैसे मदद कर सकता हूँ?',
