@@ -30,7 +30,9 @@
             <!-- Language selector -->
             <div class="language-control">
                 <label for="languageSelector">🌐</label>
-                <select id="languageSelector" aria-label="Language">
+                <select id="languageSelector"
+                        aria-label="Language"
+                        data-translate-aria-label="language">
                     <option value="en">English</option>
                     <option value="es">Español</option>
                     <option value="fr">Français</option>
@@ -70,74 +72,137 @@
                 </div>
 
                 <h1 id="greeting"></h1>
-                <p class="muted">How can I help you today?</p>
+
+                <p class="muted" data-translate="assistantGreeting">
+                    How can I help you today?
+                </p>
             </section>
 
             <!-- Chat assistant -->
-            <section class="chat-section" aria-label="Chat with CHIP">
-                <div id="chat-log" role="log" aria-live="polite"
-                     aria-label="Conversation"></div>
+            <section class="chat-section"
+                     aria-label="Chat with CHIP"
+                     data-translate-aria-label="chatLabel">
+
+                <div id="chat-log"
+                     role="log"
+                     aria-live="polite"
+                     aria-label="Conversation"
+                     data-translate-aria-label="conversation">
+                </div>
 
                 <form id="chat-form" class="chat-form">
-                    <label class="sr-only" for="question">
+                    <label class="sr-only"
+                           for="question"
+                           data-translate="askQuestion">
                         Ask CHIP a question
                     </label>
 
                     <input id="question"
                            placeholder="Ask CHIP anything..."
+                           data-translate-placeholder="chatPlaceholder"
                            maxlength="500"
                            required
                            autocomplete="off">
 
                     <button class="btn btn-primary"
                             type="submit"
-                            aria-label="Send message">↑</button>
+                            aria-label="Send message"
+                            data-translate-aria-label="sendMessage">
+                        ↑
+                    </button>
                 </form>
 
                 <div class="chat-meta">
-                    <small class="muted">
+                    <small class="muted"
+                           data-translate="prototypeNotice">
                         Prototype assistant · simulated responses
                     </small>
-                    <button id="clear-chat" type="button">Clear chat</button>
+
+                    <button id="clear-chat"
+                            type="button"
+                            data-translate="clearChat">
+                        Clear chat
+                    </button>
                 </div>
             </section>
 
             <!-- Quick actions -->
             <section class="quick-actions">
-                <h2>Quick actions</h2>
+                <h2 data-translate="quickActions">Quick actions</h2>
 
                 <div class="feature-grid">
-                    <a class="card feature-card" href="study-spaces/index.html">
+
+                    <!-- Study spaces -->
+                    <a class="card feature-card"
+                       href="study-spaces/index.html">
                         <span aria-hidden="true">📚</span>
-                        <strong>Study Spaces</strong>
-                        <small>Find a place to focus</small>
+
+                        <strong data-translate="studySpaces">
+                            Study Spaces
+                        </strong>
+
+                        <small data-translate="studySpacesDescription">
+                            Find a place to focus
+                        </small>
                     </a>
 
-                    <a class="card feature-card" href="schedule/index.html">
+                    <!-- Schedule -->
+                    <a class="card feature-card"
+                       href="schedule/index.html">
                         <span aria-hidden="true">📅</span>
-                        <strong>My Schedule</strong>
-                        <small>Plan your day</small>
+
+                        <strong data-translate="mySchedule">
+                            My Schedule
+                        </strong>
+
+                        <small data-translate="scheduleDescription">
+                            Plan your day
+                        </small>
                     </a>
 
-                    <a class="card feature-card" href="directions/index.html">
+                    <!-- Directions -->
+                    <a class="card feature-card"
+                       href="directions/index.html">
                         <span aria-hidden="true">📍</span>
-                        <strong>Directions</strong>
-                        <small>Find your way</small>
+
+                        <strong data-translate="directions">
+                            Directions
+                        </strong>
+
+                        <small data-translate="directionsDescription">
+                            Find your way
+                        </small>
                     </a>
 
-                    <a class="card feature-card" href="free-time/index.html">
+                    <!-- Free time -->
+                    <a class="card feature-card"
+                       href="free-time/index.html">
                         <span aria-hidden="true">🕒</span>
-                        <strong>Free Time</strong>
-                        <small>Explore your availability</small>
+
+                        <strong data-translate="freeTime">
+                            Free Time
+                        </strong>
+
+                        <small data-translate="freeTimeDescription">
+                            Explore your availability
+                        </small>
                     </a>
+
                 </div>
             </section>
 
             <!-- Schedule overview -->
             <section class="card overview">
-                <h2>Your schedule</h2>
+                <h2 data-translate="yourSchedule">
+                    Your schedule
+                </h2>
+
                 <p id="schedule-summary" class="muted"></p>
-                <a href="schedule/index.html">View schedule →</a>
+
+                <a href="schedule/index.html"
+                   data-translate="viewSchedule">
+                    View schedule →
+                </a>
             </section>
 
         </main>
