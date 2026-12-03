@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Study Spaces | CHIP</title>
+    <title data-translate="ui137">Study Spaces | CHIP</title>
 
     <!-- CHIP shared design system -->
     <link rel="stylesheet" href="../styles.css">
@@ -14,6 +14,9 @@
     <link rel="stylesheet" href="style.css">
 
     <!-- Shared and feature JavaScript -->
+    <!-- Translation scripts -->
+    <script src="../translation/translations.js" defer></script>
+    <script src="../translation/translation-manager.js" defer></script>
     <script src="../shared.js" defer></script>
     <script src="script.js" defer></script>
 </head>
@@ -25,7 +28,7 @@
         <!-- HEADER -->
         <header class="app-header">
             <a class="brand" href="../index.html">CHIP</a>
-            <a href="../index.html">Back to home</a>
+            <a href="../index.html" data-translate="ui1">Back to home</a>
         </header>
 
         <main class="page-content">
@@ -33,51 +36,51 @@
             <!-- BROWSE SCREEN -->
             <section id="browseScreen">
 
-                <p class="muted">CAMPUS LIFE / STUDY SPACES</p>
+                <p class="muted" data-translate="ui2">CAMPUS LIFE / STUDY SPACES</p>
 
-                <h1>Find your study spot.</h1>
+                <h1 data-translate="ui3">Find your study spot.</h1>
 
-                <p class="muted">
+                <p class="muted" data-translate="ui4">
                     Discover quiet places on campus where you can
                     focus, study and get things done.
                 </p>
 
                 <!-- SEARCH -->
                 <div class="field study-search">
-                    <label for="searchInput">Find a study space</label>
+                    <label for="searchInput" data-translate="ui5">Find a study space</label>
                     <input
                         type="search"
                         id="searchInput"
                         placeholder="Search by building or room..."
-                    >
+                     data-translate-placeholder="ui34">
                 </div>
 
                 <!-- FILTERS -->
-                <h2>Explore spaces</h2>
+                <h2 data-translate="ui6">Explore spaces</h2>
 
                 <div class="filter-list" id="filterList">
                     <button class="filter-btn active"
                             data-filter="all"
-                            type="button">
+                            type="button" data-translate="ui7">
                         All spaces
                     </button>
 
                     <button class="filter-btn"
                             data-filter="quiet"
-                            type="button">
+                            type="button" data-translate="ui8">
                         Quiet study
                     </button>
 
                     <button class="filter-btn"
                             data-filter="group"
-                            type="button">
+                            type="button" data-translate="ui9">
                         Group study
                     </button>
                 </div>
 
                 <!-- SPACE COUNT AND RESULTS -->
                 <div class="results-heading">
-                    <h2>Available spaces</h2>
+                    <h2 data-translate="ui10">Available spaces</h2>
                     <span id="resultCount" class="muted"></span>
                 </div>
 
@@ -86,8 +89,8 @@
                 </div>
 
                 <div id="emptyState" class="card empty-state" hidden>
-                    <h3>No spaces found</h3>
-                    <p class="muted">
+                    <h3 data-translate="ui11">No spaces found</h3>
+                    <p class="muted" data-translate="ui12">
                         Try another search or select a different filter.
                     </p>
                 </div>
@@ -95,15 +98,15 @@
                 <!-- CAMPUS MAP ENTRY -->
                 <section class="campus-map-entry card">
                     <div>
-                        <h3>New to campus?</h3>
-                        <p class="muted">
+                        <h3 data-translate="ui13">New to campus?</h3>
+                        <p class="muted" data-translate="ui14">
                             Explore campus buildings and find your way
                             around Stevens.
                         </p>
                     </div>
 
                     <a class="btn btn-secondary btn-block"
-                       href="../directions/index.html">
+                       href="../directions/index.html" data-translate="ui15">
                         View campus directions
                     </a>
                 </section>
@@ -116,7 +119,7 @@
 
                 <button class="btn btn-secondary"
                         id="backToSpaces"
-                        type="button">
+                        type="button" data-translate="ui16">
                     ← Back to spaces
                 </button>
 
@@ -127,13 +130,13 @@
                 <div class="detail-actions">
                     <button class="btn btn-primary btn-block"
                             id="reserveBtn"
-                            type="button">
+                            type="button" data-translate="ui17">
                         Reserve this space
                     </button>
 
                     <a class="btn btn-secondary btn-block"
                        id="directionsBtn"
-                       href="../directions/index.html">
+                       href="../directions/index.html" data-translate="ui18">
                         Get directions
                     </a>
                 </div>
@@ -146,13 +149,13 @@
 
                 <button class="btn btn-secondary"
                         id="backToDetails"
-                        type="button">
+                        type="button" data-translate="ui19">
                     ← Back to details
                 </button>
 
-                <h1>Reserve your space</h1>
+                <h1 data-translate="ui20">Reserve your space</h1>
 
-                <p class="muted">
+                <p class="muted" data-translate="ui21">
                     Choose a date and time for your study session.
                 </p>
 
@@ -163,7 +166,7 @@
                     <form id="reservationForm">
 
                         <div class="field">
-                            <label for="reservationDate">Date</label>
+                            <label for="reservationDate" data-translate="ui22">Date</label>
                             <input
                                 type="date"
                                 id="reservationDate"
@@ -172,9 +175,9 @@
                         </div>
 
                         <div class="field">
-                            <label for="startTime">Start time</label>
+                            <label for="startTime" data-translate="ui23">Start time</label>
                             <select id="startTime" required>
-                                <option value="">Choose a start time</option>
+                                <option value="" data-translate="ui24">Choose a start time</option>
                                 <option value="09:00">9:00 AM</option>
                                 <option value="10:00">10:00 AM</option>
                                 <option value="11:00">11:00 AM</option>
@@ -186,16 +189,16 @@
                         </div>
 
                         <div class="field">
-                            <label for="duration">Duration</label>
+                            <label for="duration" data-translate="ui25">Duration</label>
                             <select id="duration" required>
-                                <option value="1">1 hour</option>
-                                <option value="2">2 hours</option>
-                                <option value="3">3 hours</option>
+                                <option value="1" data-translate="ui26">1 hour</option>
+                                <option value="2" data-translate="ui27">2 hours</option>
+                                <option value="3" data-translate="ui28">3 hours</option>
                             </select>
                         </div>
 
                         <button class="btn btn-primary btn-block"
-                                type="submit">
+                                type="submit" data-translate="ui29">
                             Confirm reservation
                         </button>
 
@@ -213,9 +216,9 @@
 
                     <div class="confirmation-icon">✓</div>
 
-                    <h1>Reservation confirmed!</h1>
+                    <h1 data-translate="ui30">Reservation confirmed!</h1>
 
-                    <p class="muted">
+                    <p class="muted" data-translate="ui31">
                         Your study session has been added to your
                         CHIP reservations.
                     </p>
@@ -224,17 +227,17 @@
 
                     <a class="btn btn-primary btn-block"
                        id="confirmationDirections"
-                       href="../directions/index.html">
+                       href="../directions/index.html" data-translate="ui18">
                         Get directions
                     </a>
 
                     <button class="btn btn-secondary btn-block"
                             id="findAnotherBtn"
-                            type="button">
+                            type="button" data-translate="ui32">
                         Find another space
                     </button>
 
-                    <a class="home-link" href="../index.html">
+                    <a class="home-link" href="../index.html" data-translate="ui33">
                         Return to CHIP home
                     </a>
 

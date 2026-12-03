@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7-Day Appointment Scheduler</title>
+  <title data-translate="ui45">7-Day Appointment Scheduler</title>
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="style.css">
 
+    <!-- Translation scripts -->
+    <script src="../translation/translations.js" defer></script>
+    <script src="../translation/translation-manager.js" defer></script>
     <script src="../shared.js" defer></script>
     <script src="script.js" defer></script>
   <style>
@@ -286,20 +289,20 @@
   <main class="schedule-page">
     <header class="app-header">
       <a class="brand" href="../index.html">CHIP</a>
-      <a href="../index.html">Back to home</a>
+      <a href="../index.html" data-translate="ui1">Back to home</a>
     </header>
 
     <div class="scheduler-container">
     <!-- Top Controls -->
     <div class="controls">
       <div class="date-picker-group">
-        <label for="startDate"><strong>Start Date:</strong></label>
+        <label for="startDate"><strong data-translate="ui46">Start Date:</strong></label>
         <input type="date" id="startDate" />
       </div>
       <div class="nav-buttons">
-        <button id="prevWeek">&larr; Prev 7 Days</button>
-        <button id="todayBtn">Today</button>
-        <button id="nextWeek">Next 7 Days &rarr;</button>
+        <button id="prevWeek" data-translate="ui47">&larr; Prev 7 Days</button>
+        <button id="todayBtn" data-translate="ui48">Today</button>
+        <button id="nextWeek" data-translate="ui49">Next 7 Days &rarr;</button>
       </div>
     </div>
 
@@ -310,17 +313,17 @@
     <div class="selection-banner" id="selectionBanner" style="display: none;">
       <div class="selection-details">
         <span id="selectionText"></span>
-        <label for="appointmentDescription">Appointment description</label>
-        <textarea id="appointmentDescription" rows="2" placeholder="What is this appointment for?"></textarea>
+        <label for="appointmentDescription" data-translate="ui50">Appointment description</label>
+        <textarea id="appointmentDescription" rows="2" placeholder="What is this appointment for?" data-translate-placeholder="ui53"></textarea>
       </div>
-      <button class="confirm-btn" id="confirmBtn">Confirm Booking</button>
-      <button class="cancel-btn" id="cancelTaskBtn" type="button" hidden>Cancel Task</button>
+      <button class="confirm-btn" id="confirmBtn" data-translate="ui51">Confirm Booking</button>
+      <button class="cancel-btn" id="cancelTaskBtn" type="button" hidden data-translate="ui52">Cancel Task</button>
     </div>
     </div>
   </main>
 
 
-  <script src="schedule.js"></script>
+  <script src="schedule.js" defer></script>
   <!-- <script>
     const startDateInput = document.getElementById('startDate');
     const calendarGrid = document.getElementById('calendarGrid');

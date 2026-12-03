@@ -215,8 +215,8 @@ function show(name) {
 /* ---------- Screen 1: choose buildings ---------- */
 function fillSelects() {
   const opts = BUILDINGS.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join("");
-  $("fromSelect").innerHTML = `<option value="">Choose a starting building</option>` + opts;
-  $("toSelect").innerHTML = `<option value="">Choose a destination</option>` + opts;
+  $("fromSelect").innerHTML = `<option value="" data-translate="ui132">Choose a starting building</option>` + opts;
+  $("toSelect").innerHTML = `<option value="" data-translate="ui133">Choose a destination</option>` + opts;
   const last = load(KEYS.last, null);
   if (last) { $("fromSelect").value = last.from; $("toSelect").value = last.to; }
 }
@@ -301,7 +301,7 @@ function openRoute(fromId, toId, room = "") {
 const sameRoute = s => s.from === state.route.from.id && s.to === state.route.to.id && (s.room || "") === (state.route.room || "");
 function updateSave() {
   const on = load(KEYS.saved, []).some(sameRoute);
-  $("saveBtn").textContent = on ? "★ Saved" : "☆ Save route";
+  $("saveBtn").textContent = on ? CHIPTranslation.t("ui134") : CHIPTranslation.t("ui69");
 }
 $("saveBtn").onclick = () => {
   let saved = load(KEYS.saved, []);
@@ -322,14 +322,14 @@ $("pauseBtn").onclick = () => {
   const a = state.anim;
   if (!a) return;
   a.paused = !a.paused;
-  $("pauseBtn").textContent = a.paused ? "Resume" : "Pause";
+  $("pauseBtn").textContent = a.paused ? CHIPTranslation.t("ui135") : CHIPTranslation.t("ui72");
 };
 
 function startWalk() {
   const r = state.route;
   drawMap("tripMap", r, true);
   $("tripSteps").innerHTML = stepsHtml(r.steps);
-  $("pauseBtn").textContent = "Pause";
+  $("pauseBtn").textContent = CHIPTranslation.t("ui72");
   show("trip");
 
   const pts = routePoints(r);
@@ -375,7 +375,7 @@ function tick(now) {
 
   const left = Math.round(state.route.totalM * (1 - prog));
   $("tripBar").style.width = (prog * 100) + "%";
-  $("tripMeta").textContent = prog < 1 ? `${feet(left)} ft · about ${walkMins(left)} min to go` : "You're here!";
+  $("tripMeta").textContent = prog < 1 ? `${feet(left)} ft · about ${walkMins(left)} min to go` : CHIPTranslation.t("ui136");
 
   if (prog >= 1) { setTimeout(() => { if (state.anim === a) arrived(); }, 1300); return; }
   a.raf = requestAnimationFrame(tick);
