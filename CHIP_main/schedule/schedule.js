@@ -78,7 +78,7 @@
 
         const startTimeLabel = document.createElement('label');
         startTimeLabel.htmlFor = startTimeInput.id;
-        startTimeLabel.textContent = CHIPTranslation.t("ui23");
+        startTimeLabel.textContent = 'Start time';
 
         const endTimeInput = document.createElement('input');
         endTimeInput.id = `end-time-${dateISO}`;
@@ -87,12 +87,12 @@
 
         const endTimeLabel = document.createElement('label');
         endTimeLabel.htmlFor = endTimeInput.id;
-        endTimeLabel.textContent = CHIPTranslation.t("ui121");
+        endTimeLabel.textContent = 'End time';
 
         const blockTimeButton = document.createElement('button');
         blockTimeButton.className = 'block-time-btn';
         blockTimeButton.type = 'button';
-        blockTimeButton.textContent = CHIPTranslation.t("ui122");
+        blockTimeButton.textContent = 'Block Time';
         blockTimeButton.addEventListener('click', () => {
           if (!startTimeInput.value) {
             startTimeInput.reportValidity();
@@ -159,7 +159,7 @@
           btn.setAttribute('aria-label', `${isBlocked ? 'Blocked off' : 'Free time'} from ${slot.startTime} to ${slot.endTime}`);
           const status = document.createElement('span');
           status.className = 'custom-slot-status';
-          status.textContent = isBlocked ? CHIPTranslation.t("ui123") : CHIPTranslation.t("ui117");
+          status.textContent = isBlocked ? 'Blocked off' : 'Free time';
           btn.appendChild(status);
 
           const description = confirmedAppointments.get(appointmentKey);
@@ -217,7 +217,7 @@
       };
       selectionText.innerHTML = `${isEditing ? 'Editing' : 'Selected'}: <strong>${readableDate}</strong> from <strong>${slot.startTime}</strong> to <strong>${slot.endTime}</strong>`;
       appointmentDescription.value = isEditing ? confirmedAppointments.get(appointmentKey) : '';
-      confirmBtn.textContent = isEditing ? CHIPTranslation.t("ui124") : CHIPTranslation.t("ui51");
+      confirmBtn.textContent = isEditing ? 'Save Changes' : 'Confirm Booking';
       cancelTaskBtn.hidden = !isEditing;
       selectionBanner.style.display = 'flex';
     }
@@ -260,7 +260,7 @@
       }
 
       selectedAppointment = null;
-      confirmBtn.textContent = CHIPTranslation.t("ui51");
+      confirmBtn.textContent = 'Confirm Booking';
       cancelTaskBtn.hidden = true;
       selectionBanner.style.display = 'none';
       renderCalendar(currentStartDate);
@@ -273,7 +273,7 @@
         confirmedAppointments.set(appointmentKey, description);
         alert(`${selectedAppointment.isEditing ? 'Appointment updated' : 'Appointment booked'} for ${selectedAppointment.readableDate} from ${selectedAppointment.startTime} to ${selectedAppointment.endTime}!`);
         selectedAppointment = null;
-        confirmBtn.textContent = CHIPTranslation.t("ui51");
+        confirmBtn.textContent = 'Confirm Booking';
         cancelTaskBtn.hidden = true;
         selectionBanner.style.display = 'none';
         renderCalendar(currentStartDate);
